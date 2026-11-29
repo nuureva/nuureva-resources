@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vintage Postcard Starter Checklist · Stack Levels</title>
+<meta name="description" content="What to buy, what to check before you scan, and how to price a vintage postcard on eBay.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --surface: rgba(255,255,255,0.035);
+    --surface-hover: rgba(255,255,255,0.06);
+    --border: rgba(255,255,255,0.10);
+    --border-accent: rgba(75,142,241,0.40);
+    --text-primary: #F0EEE8;
+    --text-secondary: rgba(240,238,232,0.74);
+    --text-muted: rgba(240,238,232,0.56);
+    --done-line: rgba(240,238,232,0.3);
+    --accent-blue: #4B8EF1;
+    --accent-orange: #E8824A;
+    --green: #3ecf8e;
+    --mono: 'IBM Plex Mono', monospace;
+    --display: 'Syne', sans-serif;
+    --body: 'Lora', serif;
+  }
+  [data-theme="light"] {
+    --text-primary: #0d0f14;
+    --text-secondary: rgba(13,15,20,0.74);
+    --text-muted: rgba(13,15,20,0.58);
+    --surface: rgba(0,0,0,0.03);
+    --surface-hover: rgba(0,0,0,0.055);
+    --border: rgba(0,0,0,0.12);
+    --border-accent: rgba(75,142,241,0.45);
+    --done-line: rgba(13,15,20,0.3);
+  }
+
+  html { font-size: 18px; background: transparent; }
+  body { background: transparent; color: var(--text-primary); font-family: var(--body); line-height: 1.65; overflow-x: hidden; }
+
+  .main { position: relative; max-width: 720px; margin: 0 auto; padding: 28px 16px 48px; }
+  @media (min-width: 480px) { .main { padding: 36px 24px 60px; } }
+  @media (min-width: 768px) { .main { padding: 48px 40px 72px; } }
+
+  .page-brand { font-family: var(--mono); font-size: 0.72rem; color: var(--accent-orange); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 14px; }
+  .page-title { font-family: var(--display); font-size: clamp(2rem, 8vw, 2.8rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 12px; }
+  .page-title .o { color: var(--accent-orange); }
+  .page-title .b { color: var(--accent-blue); }
+  .page-intro { color: var(--text-secondary); margin-bottom: 18px; max-width: 600px; }
+  .meta-row { display: flex; gap: 8px 18px; flex-wrap: wrap; margin-bottom: 26px; }
+  .meta-tag { font-family: var(--mono); font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.06em; }
+  .meta-tag span { color: var(--text-secondary); }
+
+  .progress { margin-bottom: 30px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+  .progress-text { font-family: var(--mono); font-size: 0.74rem; color: var(--text-secondary); letter-spacing: 0.05em; margin-bottom: 10px; }
+  .bar { height: 6px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent-blue), var(--accent-orange)); transition: width 0.25s; }
+
+  .phase { margin-bottom: 34px; }
+  .phase-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+  .phase-tag { font-family: var(--mono); font-size: 0.62rem; color: var(--accent-orange); background: rgba(232,130,74,0.1); border: 1px solid rgba(232,130,74,0.25); border-radius: 3px; padding: 1px 6px; letter-spacing: .08em; text-transform: uppercase; }
+  .phase-title { font-family: var(--display); font-size: 1.25rem; font-weight: 700; }
+  .phase-help { color: var(--text-secondary); font-size: 0.93rem; margin-bottom: 12px; }
+  .item { display: flex; gap: 14px; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin-bottom: 10px; cursor: pointer; transition: background .15s, border-color .15s; }
+  .item:hover { background: var(--surface-hover); }
+  .item input { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; border: 1.5px solid var(--border-accent); border-radius: 5px; margin-top: 3px; flex-shrink: 0; cursor: pointer; display: grid; place-content: center; background: transparent; }
+  .item input:checked { background: var(--accent-blue); border-color: var(--accent-blue); }
+  .item input:checked::after { content: '\2713'; color: #fff; font-size: 14px; font-weight: 700; }
+  .item.done { border-color: rgba(62,207,142,0.45); }
+  .item.done .item-title { color: var(--text-secondary); text-decoration: line-through; text-decoration-color: var(--done-line); }
+  .item-num { font-family: var(--mono); font-size: .66rem; color: var(--text-muted); margin-right: 6px; }
+  .item-title { font-weight: 500; color: var(--text-primary); }
+  .item-why { color: var(--text-secondary); font-size: .93rem; margin-top: 2px; }
+
+  .copy-block { margin: 14px 0 6px; border: 1px solid var(--border-accent); border-radius: 8px; padding: 16px; background: var(--surface); }
+  .copy-label { font-family: var(--mono); font-size: 0.66rem; color: var(--accent-blue); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+  .copy-block pre { font-family: var(--mono); font-size: 0.8rem; line-height: 1.6; color: var(--text-primary); white-space: pre-wrap; word-break: break-word; margin-bottom: 12px; }
+  .copy-block pre .b { color: var(--accent-orange); }
+  .copy-btn { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.04em; border-radius: 8px; padding: 12px 18px; min-height: 46px; cursor: pointer; border: 1px solid var(--accent-blue); background: var(--accent-blue); color: #fff; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copy-btn.done { background: var(--green); border-color: var(--green); color: #07090f; }
+
+  .note { margin: 30px 0; font-size: 0.95rem; line-height: 1.65; color: var(--text-secondary); border-left: 2px solid var(--accent-orange); padding-left: 14px; }
+  .note strong { color: var(--accent-orange); font-family: var(--mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; display: block; margin-bottom: 4px; }
+
+  .bridge { background: linear-gradient(135deg, rgba(75,142,241,0.12), rgba(232,130,74,0.08)); border: 1px solid var(--border-accent); border-radius: 10px; padding: 24px 20px; }
+  .bridge h2 { font-family: var(--display); font-size: 1.3rem; font-weight: 700; line-height: 1.2; margin-bottom: 8px; }
+  .bridge p { color: var(--text-secondary); margin-bottom: 16px; font-size: 0.98rem; }
+  .link-btn { display: inline-block; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.05em; color: #fff; background: var(--accent-blue); border-radius: 8px; padding: 14px 20px; text-decoration: none; }
+  .link-btn:hover { opacity: 0.9; }
+
+  .clear-row { margin-top: 4px; }
+  .clear-btn { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.04em; color: var(--text-muted); background: transparent; border: none; text-decoration: underline; text-underline-offset: 3px; padding: 12px 0; min-height: 44px; cursor: pointer; }
+  .clear-btn:hover { color: var(--accent-orange); }
+
+  footer { margin-top: 44px; padding-top: 26px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+  .foot-name { font-family: var(--display); font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+  .foot-sub { font-family: var(--mono); font-size: 0.66rem; color: var(--text-muted); letter-spacing: 0.05em; }
+  .foot-links { display: flex; flex-direction: column; gap: 5px; text-align: right; }
+  .foot-links a { font-family: var(--mono); font-size: 0.68rem; color: var(--accent-blue); text-decoration: none; letter-spacing: 0.04em; }
+  .foot-links a:hover { text-decoration: underline; }
+  @media (max-width: 520px) { .foot-links { text-align: left; } }
+</style>
+</head>
+<body>
+<main class="main">
+  <header>
+    <div class="page-brand">Stack Levels · nuureva.com</div>
+    <h1 class="page-title">Vintage Postcard <span class="o">Starter</span> <span class="b">Checklist</span></h1>
+    <p class="page-intro">What to have before you start, what to check on every card before it goes in the scanner, and how to price it on eBay. Tick each box as you go.</p>
+    <div class="meta-row">
+      <div class="meta-tag">CHECKS <span>18</span></div>
+      <div class="meta-tag">USE <span>before you list</span></div>
+      <div class="meta-tag">BY <span>Carl</span></div>
+      <div class="meta-tag"><span>@StackLevels</span></div>
+    </div>
+  </header>
+
+  <div class="progress">
+    <div class="progress-text" id="pt">0 of 18 done</div>
+    <div class="bar"><div class="bar-fill" id="bf"></div></div>
+  </div>
+
+  <section class="phase">
+    <div class="phase-head"><span class="phase-tag">Part 1</span><h2 class="phase-title">What you need to start</h2></div>
+    <p class="phase-help">Four things. Set them up once.</p>
+    <label class="item"><input type="checkbox" data-i="1"><div><div class="item-title"><span class="item-num">01</span>An eBay account set up to sell.</div><div class="item-why">A store helps once you list in volume. You can start with a seller account.</div></div></label>
+    <label class="item"><input type="checkbox" data-i="2"><div><div class="item-title"><span class="item-num">02</span>An Epson photo scanner that feeds a stack.</div><div class="item-why">You load a pile of cards instead of placing them one by one on glass.</div></div></label>
+    <label class="item"><input type="checkbox" data-i="3"><div><div class="item-title"><span class="item-num">03</span>Vintage postcards, bought in bulk.</div><div class="item-why">Buying by the box beats weekends of digging at flea markets and estate sales.</div></div></label>
+    <label class="item"><input type="checkbox" data-i="4"><div><div class="item-title"><span class="item-num">04</span>A place to pack and ship.</div><div class="item-why">Card sleeves, stiff mailers and a clear table. Shipping is the one job that stays yours.</div></div></label>
+  </section>
+
+  <section class="phase">
+    <div class="phase-head"><span class="phase-tag">Part 2</span><h2 class="phase-title">Before a card hits the scanner</h2></div>
+    <p class="phase-help">These details decide what buyers will pay. Check them in this order.</p>
+    <label class="item"><input type="checkbox" data-i="5"><div><div class="item-title"><span class="item-num">05</span>Corners: sharp, or bumped and rounded?</div><div class="item-why">Condition comes first. Sharp corners and a clear image sell better.</div></div></label>
+    <label class="item"><input type="checkbox" data-i="6"><div><div class="item-title"><span class="item-num">06</span>Creases and tears.</div><div class="item-why">Hold it up to the light. Note every crease so the buyer isn't surprised.</div></div></label>
+    <label class="item"><input type="checkbox" data-i="7"><div><div class="item-title"><span class="item-num">07</span>Stains, fading and brown spots.</div><div class="item-why">Collectors call the brown spots foxing. Mention them in the listing.</div></div></label>
+    <label class="item"><input type="checkbox" data-i="8"><div><div class="item-title"><span class="item-num">08</span>Real photo or printed?</div><div class="item-why">Look close, with a magnifier if you have one. Smooth and continuous means a real photo card. Tiny dots mean it was printed.</div></div></label>
+    <label class="item"><input type="checkbox" data-i="9"><div><div class="item-title"><span class="item-num">09</span>Flip it: postmark, stamp and message.</div><div class="item-why">A clear postmark helps date the card. Posted or unposted is something buyers filter by.</div></div></label>
+    <label class="item"><input type="checkbox" data-i="10"><div><div class="item-title"><span class="item-num">10</span>Divided or undivided back?</div><div class="item-why">A line down the middle of the back is a divided back. In the US, undivided backs come from before 1907.</div></div></label>
+  </section>
+
+  <section class="phase">
+    <div class="phase-head"><span class="phase-tag">Part 3</span><h2 class="phase-title">Fill the eBay item specifics</h2></div>
+    <p class="phase-help">Buyers narrow their search with these fields. Fill every one you can.</p>
+    <label class="item"><input type="checkbox" data-i="11"><div><div class="item-title"><span class="item-num">11</span>Type.</div><div class="item-why">Real Photo (RPPC), printed, linen, chrome. Your check in Part 2 answers this.</div></div></label>
+    <label class="item"><input type="checkbox" data-i="12"><div><div class="item-title"><span class="item-num">12</span>Era.</div><div class="item-why">The back type and the postmark help you pick it.</div></div></label>
+    <label class="item"><input type="checkbox" data-i="13"><div><div class="item-title"><span class="item-num">13</span>Postage condition: posted or unposted.</div><div class="item-why">Straight from the back of the card.</div></div></label>
+    <label class="item"><input type="checkbox" data-i="14"><div><div class="item-title"><span class="item-num">14</span>Subject, city and region.</div><div class="item-why">The town, the landmark, the theme. This is what collectors type into search.</div></div></label>
+    <label class="item"><input type="checkbox" data-i="15"><div><div class="item-title"><span class="item-num">15</span>Photos of the front and the back.</div><div class="item-why">The scan of both sides shows the condition better than any sentence.</div></div></label>
+  </section>
+
+  <section class="phase">
+    <div class="phase-head"><span class="phase-tag">Part 4</span><h2 class="phase-title">Price it from sold listings</h2></div>
+    <p class="phase-help">Asking prices aren't what cards sell for. Sold prices are.</p>
+    <label class="item"><input type="checkbox" data-i="16"><div><div class="item-title"><span class="item-num">16</span>Search the same card on eBay and filter to Sold items.</div><div class="item-why">Same town, same type, close to the same condition.</div></div></label>
+    <label class="item"><input type="checkbox" data-i="17"><div><div class="item-title"><span class="item-num">17</span>Copy 3 sold prices.</div><div class="item-why">Three is enough to see a range.</div></div></label>
+    <label class="item"><input type="checkbox" data-i="18"><div><div class="item-title"><span class="item-num">18</span>Ask Claude for a fair range.</div><div class="item-why">Paste the prompt below with your prices and the condition notes from Part 2.</div></div></label>
+    <div class="copy-block">
+      <div class="copy-label">Ask Claude</div>
+      <pre id="p1">Here are 3 sold prices on eBay for a vintage postcard like mine: <span class="b">[paste the 3 prices]</span>.
+My card's condition: <span class="b">[corners, creases, stains, real photo or printed, posted or unposted]</span>.
+What's a fair price range for my card, and what does its condition do to the price? Keep it short.</pre>
+      <button class="copy-btn" data-copy="p1">Copy prompt</button>
+    </div>
+    <div class="clear-row"><button class="clear-btn" id="clearBtn">Clear my ticks</button></div>
+  </section>
+
+  <div class="note"><strong>What I learned</strong>Fifty listings by hand used to take me three to four hours. The checks above never went away. The typing did.</div>
+
+  <div class="bridge">
+    <h2>Skip the hunt and the typing</h2>
+    <p>We deliver vintage postcards by the box, from 250 to 10,000 cards, and QurioLens writes the eBay listings from your scans. You check, pack and ship. The Epson scanner is not included.</p>
+    <a class="link-btn" href="https://quriolens.com" target="_blank" rel="noopener noreferrer">See QurioLens</a>
+  </div>
+
+  <footer>
+    <div>
+      <div class="foot-name">NUUREVA / Stack Levels</div>
+      <div class="foot-sub">Built in public · nuureva.com · @StackLevels</div>
+    </div>
+    <div class="foot-links">
+      <a href="https://nuureva.com" target="_blank" rel="noopener noreferrer">nuureva.com</a>
+      <a href="https://youtube.com/@StackLevels" target="_blank" rel="noopener noreferrer">youtube.com/@StackLevels</a>
+    </div>
+  </footer>
+</main>
+<script>
+  var KEY = 'postcard-starter-checklist-v1';
+  var boxes = [].slice.call(document.querySelectorAll('.item input'));
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+  function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  function update() {
+    var on = boxes.filter(function (b) { return b.checked; });
+    boxes.forEach(function (b) { b.closest('.item').classList.toggle('done', b.checked); });
+    document.getElementById('pt').textContent = on.length + ' of ' + boxes.length + ' done';
+    document.getElementById('bf').style.width = (on.length / boxes.length * 100) + '%';
+    save(on.map(function (b) { return b.dataset.i; }));
+  }
+  var saved = load();
+  boxes.forEach(function (b) { b.checked = saved.indexOf(b.dataset.i) > -1; b.addEventListener('change', update); });
+  [].slice.call(document.querySelectorAll('.copy-btn')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var t = document.getElementById(btn.dataset.copy).innerText;
+      var done = function () { btn.textContent = 'Copied'; btn.classList.add('done'); setTimeout(function () { btn.textContent = 'Copy prompt'; btn.classList.remove('done'); }, 1600); };
+      try { navigator.clipboard.writeText(t).then(done, done); } catch (e) { done(); }
+    });
+  });
+  document.getElementById('clearBtn').addEventListener('click', function () { boxes.forEach(function (b) { b.checked = false; }); update(); });
+  update();
+</script>
+</body>
+</html>
