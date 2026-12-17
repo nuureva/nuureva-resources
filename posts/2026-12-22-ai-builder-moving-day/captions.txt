@@ -1,0 +1,17 @@
+LINKEDIN DOCUMENT TITLE
+What to take with you when your AI builder shuts down
+
+LINKEDIN POST
+Imagine opening your inbox and finding out that the company hosting your app is shutting down, and you have about a month to get your app out of there.
+
+That's what happened on November 28th to people who built on Rocket, an AI app builder like Lovable or Replit. It closes for good on December 31st, and every website it hosts goes offline with it.
+
+Rocket does let you download your code. But the code on its own won't keep your app running, because the hosting, the web address and the secret keys your app runs on don't come with that download.
+
+I've spent 30 years building software and I was part of three company exits, so I've seen this from the inside. A startup can look huge from the outside and still be one bad month away from shutting down, and you don't see any of that until the email lands in your inbox.
+
+So get these four things in your own name while nobody's rushing you: your code, your data, your keys and your web address. The slides go through them one at a time.
+
+If you had to move your app tomorrow, which one would give you the most trouble?
+
+#AI #startups #vibecoding
