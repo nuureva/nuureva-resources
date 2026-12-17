@@ -1,6 +1,6 @@
 {"format":"carousel_scenes","slug":"2026-12-23-wrong-answer-total-confidence",
 "order":["cover","step1","step2","step3","step4","step5","step6","step7"],
-"images":{"cover":"w1_5.jpg","step1":"w1_4.jpg","step2":"w3.jpg","step3":"w4.jpg","step4":"w5_amt.jpg","step5":"w6.jpg","step6":"w7.jpg","step7":"w1_5.jpg"},
+"images":{"cover":"w1_5.jpg","step1":"w1_4.jpg","step2":"w3.jpg","step3":"w4.jpg","step4":"w5_amt.jpg","step5":"w6.jpg","step6":"w7_fix.jpg","step7":"w1_5.jpg"},
 "fields":{
 "cover_label":"","cover_headline":"Wrong answer. Total {o:confidence}.","cover_sub":"Why AI does this, and how to catch it.",
 "step1_label":"THE CALCULATOR","step1_heading":"A calculator {b:works it out}.","step1_body":"It follows the rules of math,\nso 2 + 2 is always 4.",
