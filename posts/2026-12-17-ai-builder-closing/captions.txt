@@ -1,0 +1,26 @@
+YOUTUBE TITLE
+What Happens to Your App When Its AI Builder Closes
+
+YOUTUBE DESCRIPTION
+If you built your app with a tool like Lovable or Replit, find out now who's holding your code, your data, your keys and your web address, because it's a lot easier to move before you have to.
+
+Free check with eight questions: nuureva.com/subscribe?offer=can-your-app-survive
+
+I'm Carl. 30+ years building software, including banking systems.
+
+#vibecoding #aiappbuilder #nocode
+
+INSTAGRAM
+Imagine getting an email that says the tool you built your app on is shutting down.
+
+That's what happened to people who built on Rocket. They have until December 31st to get their apps out, and after that, everything Rocket hosts goes offline.
+
+You can move an app if you have four things: your code, your data, your keys and your web address. If one of them is missing, you want to find out now, not the day that email shows up.
+
+Comment SURVIVE and I'll send you a free check with eight questions, so you know where your app stands.
+
+YOUTUBE FIRST COMMENT
+If you're on Rocket, copy your real keys before you leave. Their docs say the code you download only has placeholders where the keys go.
+
+INSTAGRAM FIRST COMMENT
+If you already know you're missing one, tell me which one it is.
