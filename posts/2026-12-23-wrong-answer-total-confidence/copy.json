@@ -1,0 +1,12 @@
+{"format":"carousel_scenes","slug":"2026-12-23-wrong-answer-total-confidence",
+"order":["cover","step1","step2","step3","step4","step5","step6","step7"],
+"images":{"cover":"w1_5.jpg","step1":"w1_4.jpg","step2":"w3.jpg","step3":"w4.jpg","step4":"w5_amt.jpg","step5":"w6.jpg","step6":"w7.jpg","step7":"w1_5.jpg"},
+"fields":{
+"cover_label":"","cover_headline":"Wrong answer. Total {o:confidence}.","cover_sub":"Why AI does this, and how to catch it.",
+"step1_label":"THE CALCULATOR","step1_heading":"A calculator {b:works it out}.","step1_body":"It follows the rules of math,\nso 2 + 2 is always 4.",
+"step2_label":"THE AI","step2_heading":"AI {o:predicts}.","step2_body":"It learned from a mountain of text,\nand it writes what usually comes next.\nMost of the time, that's right.",
+"step3_label":"YOUR BUSINESS","step3_heading":"Then you ask about {b:your business}.","step3_body":"\"How much does this customer owe me?\"\nAI never saw that invoice.\nSo it can {o:guess}.",
+"step4_label":"SPOT THE GUESS","step4_heading":"Now spot the {o:guess}.","step4_body":"\"You owe $1,420.\" \"You owe $1,240.\"\nOne is real. Both look right.",
+"step5_label":"FIX 1","step5_heading":"So don't make it {o:guess}.","step5_body":"Paste the invoice in. Then tell it:\n\"Use only what's here. If something's\nmissing, say so.\"",
+"step6_label":"FIX 2","step6_heading":"Then {b:check} the numbers.","step6_body":"Amounts, dates and names,\nbefore you hit send.",
+"step7_label":"YOUR TURN","step7_heading":"Your {o:turn}.","step7_body":"What's the most confident wrong answer\nAI ever gave you?"}}
